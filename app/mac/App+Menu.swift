@@ -22,6 +22,41 @@ extension App {
         }
         add(menu, "摸摸头", #selector(pat))
         add(menu, "戳一下", #selector(poke))
+        let musicItem = NSMenuItem(title: "🎵 放音乐", action: nil, keyEquivalent: "")
+        let musicSub = NSMenu()
+        musicSub.autoenablesItems = false
+        let princessItem = NSMenuItem(title: "👑 世界第一公主殿下", action: #selector(playPrincessSong), keyEquivalent: "")
+        princessItem.target = self
+        musicSub.addItem(princessItem)
+        let tracks = listMusicFiles()
+        if !tracks.isEmpty {
+            musicSub.addItem(.separator())
+            for url in tracks {
+                let name = url.deletingPathExtension().lastPathComponent
+                let item = NSMenuItem(title: name, action: #selector(playMenuTrack(_:)), keyEquivalent: "")
+                item.target = self
+                item.representedObject = url.lastPathComponent
+                if currentMusicFile == url.lastPathComponent && (musicPlayer?.isPlaying == true || isMusicPaused) {
+                    item.state = .on
+                }
+                musicSub.addItem(item)
+            }
+        }
+        if musicPlayer != nil {
+            musicSub.addItem(.separator())
+            let pauseItem = NSMenuItem(title: isMusicPaused ? "▶ 继续播放" : "⏸ 暂停播放", action: #selector(toggleMusicPlayback), keyEquivalent: "")
+            pauseItem.target = self
+            musicSub.addItem(pauseItem)
+            let stopItem = NSMenuItem(title: "⏹ 停止播放", action: #selector(stopMusic), keyEquivalent: "")
+            stopItem.target = self
+            musicSub.addItem(stopItem)
+        }
+        musicSub.addItem(.separator())
+        let folderItem = NSMenuItem(title: "📂 打开音乐文件夹…", action: #selector(openMusicFolder), keyEquivalent: "")
+        folderItem.target = self
+        musicSub.addItem(folderItem)
+        musicItem.submenu = musicSub
+        menu.addItem(musicItem)
         add(menu, "我们的小本子", #selector(openOwnNotebook))
         let eggItem = add(menu, "召唤彩蛋", #selector(egg))
         if !eggAllowed { eggItem.action = nil }   // 有别的桌宠在场时不演彩蛋（页面发 eggAllowed:false）：没有动作的菜单项自动变灰

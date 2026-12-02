@@ -1,3 +1,4 @@
+import AVFoundation
 import Carbon
 import Cocoa
 import ServiceManagement
@@ -74,6 +75,12 @@ final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate {
 
     // 菜单栏图标 用的
     var statusItem: NSStatusItem?
+
+    // 音乐播放 用的
+    var musicPlayer: AVAudioPlayer?
+    var musicDelegate: MusicPlayerDelegate?
+    var currentMusicFile: String?
+    var isMusicPaused = false
 
     // 显示层级 用的
     var lastPose: [String: (pose: String, at: Date)] = [:]   // 各角色最近一次状态（判断 AI 在不在干活）

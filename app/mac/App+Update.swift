@@ -236,6 +236,7 @@ extension App {
         companionsMainReloaded()   // 开关关着时页面不会再发列表：额外的窗口直接关掉；开着时等页面发完整列表
         pushMultiPets()
         applyMainPet()   // 固定了主桌宠：换成她（页面不换，外壳自己换）
+        pushMusicState()
         if let side = defaults.string(forKey: "dock"), edgeDockEnabled {   // 上次是贴着边的
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.setDock(side) }
         }

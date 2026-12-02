@@ -1,4 +1,43 @@
-# CrossPet · 跨 AI 桌宠
+# CrossPet · Miku 点歌增强版（macOS）
+
+> 本仓库基于开源项目 [lokicorvus/crosspet](https://github.com/lokicorvus/crosspet) 二次开发，保留全部原有跨 AI 桌宠能力，并新增 **左键点击点歌台** 与 **《世界第一公主殿下》快捷播放** 功能。
+
+## ✨ 本分支新增特性
+
+* **左键点歌台气泡（`app/web/index.html`）**：
+  * 左键单击桌宠，会在桌宠头顶弹出葱绿色风格点歌面板，提供以下快捷选项：
+    * **👑 世界第一公主殿下**：一键优先匹配并播放歌单中的《世界第一公主殿下》（支持 `.mp3` / `.m4a` / `.wav` / `.aac` / `.flac` / `.ogg`）。
+    * **🎵 动态本地歌单**：自动列出音乐文件夹中的所有音频文件，点击即播。
+    * **✋ 摸摸 / ⏸ 暂停 / ⏹ 停止 / 📂 加歌**：保留摸摸头互动，并支持随时暂停、停止与一键打开本地音乐目录。
+* **右键菜单同步支持（`app/mac/App+Menu.swift`）**：
+  * 右键桌宠 → **「🎵 放音乐」** 子菜单同样支持点选《世界第一公主殿下》、歌单曲目、暂停/继续、停止与打开音乐文件夹。
+* **原生音频引擎（`app/mac/App+Music.swift`）**：
+  * 基于 macOS 原生 `AVFoundation`（`AVAudioPlayer`）驱动，轻量稳定、不依赖外部播放器，并在播放状态变化时实时同步给桌宠界面。
+
+## 🎵 如何添加自己的歌曲
+
+1. 左键点击桌宠 → 点击 **「📂 加歌」**（或直接打开 `~/Library/Application Support/CrossPet/music/`）。
+2. 将 `.mp3`、`.m4a`、`.flac`、`.wav` 等音频文件放入该目录即可自动识别。
+3. 若放入 `世界第一公主殿下.mp3`（或文件名包含 `世界第一公主殿下` / `world is mine`），点击 **「👑 世界第一公主殿下」** 时会自动优先播放。
+
+## 🛠️ 从源码编译安装（macOS 13+）
+
+需要安装 Xcode 命令行工具（`xcode-select --install`）：
+
+```bash
+git clone https://github.com/zhouwilliam1107-ui/crosspet-miku.git
+cd crosspet-miku
+./app/build.sh
+rm -rf /Applications/CrossPet.app
+cp -R build/CrossPet.app /Applications/CrossPet.app
+open -a /Applications/CrossPet.app
+```
+
+> **提示**：自定义角色包（如初音未来立绘）可放在 `~/Library/Application Support/CrossPet/characters/<角色名>/` 下，格式参见 [自定义角色文档](docs/自定义角色.md)。为尊重版权与画师授权，本仓库仅托管代码改动，不包含第三方商业音频或未授权同人立绘文件。
+
+---
+
+# CrossPet · 跨 AI 桌宠（原版说明）
 
 ![CrossPet 跨 AI 桌宠：Claude、GPT、DeepSeek、Gemini 四个角色](docs/images/cover.webp)
 
