@@ -25,8 +25,8 @@
 需要安装 Xcode 命令行工具（`xcode-select --install`）：
 
 ```bash
-git clone https://github.com/zhouwilliam1107-ui/crosspet-miku.git
-cd crosspet-miku
+git clone https://github.com/zhouwilliam1107-ui/crosspet.git
+cd crosspet
 ./app/build.sh
 rm -rf /Applications/CrossPet.app
 cp -R build/CrossPet.app /Applications/CrossPet.app
