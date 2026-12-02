@@ -2455,6 +2455,21 @@ function hideMusicCard() {
   if (typeof reportHit === 'function') reportHit()
 }
 
+let lastPatIdx = -1
+function triggerRandomPat() {
+  const reactions = [
+    { pose: 'pat', lines: ['诶嘿嘿…好舒服呀 ♪', '再多摸摸头嘛～', '软绵绵的，好喜欢 ♪'] },
+    { pose: 'happy', lines: ['最喜欢你啦～♪', '好开心呀！给你比个心 ♪', '元气瞬间充满了！'] },
+    { pose: 'proud', lines: ['唔…突然摸头会害羞的啦…', '哼哼，只准摸这一次哦 ♪', '（双马尾开心地晃了晃 ♪）'] },
+  ]
+  let idx = Math.floor(Math.random() * reactions.length)
+  if (idx === lastPatIdx) idx = (idx + 1 + Math.floor(Math.random() * (reactions.length - 1))) % reactions.length
+  lastPatIdx = idx
+  const r = reactions[idx]
+  show(r.pose, true)
+  say(pick(r.lines))
+}
+
 // x、y：外壳交来的点击位置（网页坐标，已经除掉人物大小的缩放）；不带坐标时和以前一样
 function handleClick(kind, x, y) {
   const card = $('newsCard')
@@ -2484,13 +2499,13 @@ function handleClick(kind, x, y) {
         hideMusicCard()
         lastActive = Date.now()
         if (role === 'main') notePat(mainCharacter()); else toShell({ patted: true })
-        show('pat', true)
+        triggerRandomPat()
       }
       return
     }
-    if (kind === 'pat') { hideMusicCard(); return }
+    if (kind === 'pat' && x != null) { hideMusicCard(); return }
   }
-  if (kind === 'pat' && role === 'main' && !sulking && angerNow() < 20 && pose !== 'sleeping') {
+  if (kind === 'pat' && x != null && role === 'main' && !sulking && angerNow() < 20 && pose !== 'sleeping') {
     showMusicCard()
     return
   }
@@ -2503,7 +2518,8 @@ function handleClick(kind, x, y) {
   if (pose === 'sleeping') { show('yawn', true); say('唔…你回来啦'); return }
   if (kind === 'pat' && (sulking || angerNow() >= 20)) { coaxHer(); return }   // 生着气的时候摸她 = 哄她
   const pokePose = char()?.pokePose && hasPose(char().pokePose) ? char().pokePose : 'surprised'
-  show(kind === 'poke' ? pokePose : 'pat', true)
+  if (kind === 'poke') show(pokePose, true)
+  else triggerRandomPat()
 }
 
 // ---- 甩她 / 红温 ----
