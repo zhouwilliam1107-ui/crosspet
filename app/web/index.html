@@ -29,7 +29,7 @@ html, body { margin: 0; background: transparent; overflow: hidden; -webkit-user-
 #newsCard .btns { display: flex; justify-content: center; gap: calc(10px * var(--k)); }
 #newsCard button { font: inherit; font-size: calc(12px * var(--k)); border: none; background: none; color: #998; padding: 0 calc(6px * var(--k)); min-height: calc(22px * var(--k)); cursor: pointer; }
 #newsCard button.go { color: #c8792f; font-weight: 600; }
-#musicCard { position: absolute; z-index: 5; left: 50%; bottom: calc(100% - 10px * var(--k)); transform: translateX(-50%); width: calc(206px * var(--k));
+#musicCard { position: absolute; z-index: 5; left: 50%; top: calc(8px * var(--k)); transform: translateX(-50%); width: calc(206px * var(--k));
   padding: calc(7px * var(--k)) calc(9px * var(--k)); border-radius: calc(13px * var(--k)); background: rgba(255,255,255,.97);
   border: calc(1.5px * var(--k)) solid var(--accent, #39c5bb); color: #2b3a3a; font-size: calc(12px * var(--k)); line-height: 1.35;
   box-shadow: 0 4px 14px rgba(0,0,0,.16); transition: opacity .2s, transform .2s; text-align: left; }
@@ -2442,6 +2442,7 @@ function setMusicState(s) {
     const safeT = t.replace(/"/g, '&quot;')
     return `<button class="m-track${active}" data-action="music-track" data-track="${safeT}">♪ ${name}</button>`
   }).join('')
+  if (typeof reportHit === 'function') reportHit()
 }
 function showMusicCard() {
   hideNews()
